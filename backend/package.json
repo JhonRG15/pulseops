@@ -1,0 +1,24 @@
+{
+  "name": "pulseops-backend",
+  "version": "1.0.0",
+  "description": "Backend de monitoreo de infraestructura en tiempo real con motor de incidentes y auto-remediacion vía WebSockets.",
+  "main": "src/server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test"
+  },
+  "keywords": ["monitoring", "websockets", "socket.io", "sre", "incident-management", "automation"],
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.7.5",
+    "supertest": "^7.0.0"
+  }
+}

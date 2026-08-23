@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseOps — Monitoreo de Infraestructura en Tiempo Real</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot" id="conn-dot">&#9679;</span>
+        <div>
+          <h1>PulseOps</h1>
+          <small id="conn-text">Conectando...</small>
+        </div>
+      </div>
+      <div class="stat-strip">
+        <div class="stat"><span class="stat-value" id="stat-uptime">--</span><span class="stat-label">Uptime prom.</span></div>
+        <div class="stat"><span class="stat-value" id="stat-open">--</span><span class="stat-label">Incidentes abiertos</span></div>
+        <div class="stat"><span class="stat-value" id="stat-mttr">--</span><span class="stat-label">MTTR prom.</span></div>
+        <div class="stat"><span class="stat-value" id="stat-hosts">--</span><span class="stat-label">Hosts monitoreados</span></div>
+        <div class="stat"><span class="stat-value" id="stat-today">--</span><span class="stat-label">Incidentes hoy</span></div>
+      </div>
+    </header>
+
+    <main class="main-grid">
+      <section class="panel topology-panel">
+        <h2>Topologia en vivo</h2>
+        <svg id="topology-svg" viewBox="0 0 800 620" preserveAspectRatio="xMidYMid meet"></svg>
+        <div class="legend">
+          <span><i class="dot dot-up"></i> Operativo</span>
+          <span><i class="dot dot-degraded"></i> Degradado</span>
+          <span><i class="dot dot-down"></i> Caido</span>
+        </div>
+      </section>
+
+      <section class="panel side-panel">
+        <div class="tabs">
+          <button class="tab active" data-tab="incidents">Incidentes</button>
+          <button class="tab" data-tab="console">Actividad en vivo</button>
+        </div>
+
+        <div class="tab-content active" id="tab-incidents">
+          <div id="incident-feed" class="incident-feed"></div>
+        </div>
+
+        <div class="tab-content" id="tab-console">
+          <div id="console-log" class="console-log"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="modal-host" class="modal-overlay hidden">
+    <div class="modal">
+      <div id="host-detail-content"></div>
+      <button class="btn-secondary" id="btn-close-host-modal">Cerrar</button>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
