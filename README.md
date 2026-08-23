@@ -170,7 +170,7 @@ pulseops/
 
 ## Autor
 
-Jhon Ruiz — [lauravictoriapolo@gmail.com](mailto:lauravictoriapolo@gmail.com)
+Jhon Ruiz — 
 
 ## Licencia
 
